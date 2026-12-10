@@ -16,19 +16,21 @@ const sdkMocks = vi.hoisted(() => {
 
 vi.mock("@modelcontextprotocol/sdk/client/index.js", () => {
   return {
-    Client: vi.fn().mockImplementation(() => ({
-      connect: sdkMocks.connect,
-      close: sdkMocks.close,
-      listTools: sdkMocks.listTools,
-      callTool: sdkMocks.callTool,
-    })),
+    Client: vi.fn().mockImplementation(function () {
+      return {
+        connect: sdkMocks.connect,
+        close: sdkMocks.close,
+        listTools: sdkMocks.listTools,
+        callTool: sdkMocks.callTool,
+      };
+    }),
   };
 });
 
 vi.mock("@modelcontextprotocol/sdk/client/stdio.js", () => {
   return {
     getDefaultEnvironment: vi.fn().mockReturnValue({ PATH: "/usr/bin" }),
-    StdioClientTransport: vi.fn().mockImplementation((params: unknown) => {
+    StdioClientTransport: vi.fn().mockImplementation(function (params: unknown) {
       sdkMocks.stdioCtor(params);
       return { close: vi.fn().mockResolvedValue(undefined) };
     }),
@@ -37,7 +39,7 @@ vi.mock("@modelcontextprotocol/sdk/client/stdio.js", () => {
 
 vi.mock("@modelcontextprotocol/sdk/client/streamableHttp.js", () => {
   return {
-    StreamableHTTPClientTransport: vi.fn().mockImplementation((url: unknown, opts: unknown) => {
+    StreamableHTTPClientTransport: vi.fn().mockImplementation(function (url: unknown, opts: unknown) {
       sdkMocks.httpCtor(url, opts);
       return { close: vi.fn().mockResolvedValue(undefined) };
     }),
