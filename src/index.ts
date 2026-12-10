@@ -258,7 +258,7 @@ export function createMlitHelperServer(upstreamClient?: MlitUpstreamClient): {
       inputSchema: {
         tool_name: z.string().min(1).max(128).describe("Upstream MLIT MCP tool name"),
         arguments: z
-          .record(z.unknown())
+          .record(z.string(), z.unknown())
           .optional()
           .describe("Arguments object passed to the upstream tool"),
         geometry_mode: z
