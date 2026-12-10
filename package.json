@@ -1,0 +1,56 @@
+{
+  "name": "mlit-mcp-helper",
+  "version": "0.1.0",
+  "description": "Unofficial helper MCP server for the MLIT Geospatial MCP Server: GeoJSON compaction, caching, spill-to-disk, municipality/mesh resolution for Japan.",
+  "author": "soratochi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/soratochi/mlit-mcp-helper.git"
+  },
+  "homepage": "https://github.com/soratochi/mlit-mcp-helper#readme",
+  "bugs": {
+    "url": "https://github.com/soratochi/mlit-mcp-helper/issues"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "mlit-mcp-helper": "dist/index.js"
+  },
+  "files": [
+    "dist/**/*.js",
+    "data/municipalities.min.json",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mlit",
+    "reinfolib",
+    "geojson",
+    "japan",
+    "gis",
+    "jis-mesh"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "start": "node dist/index.js",
+    "prepack": "npm run build",
+    "smoke:live": "node scripts/live-smoke.mjs",
+    "area:report": "node scripts/area-report.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}

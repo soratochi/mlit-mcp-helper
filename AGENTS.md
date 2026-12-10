@@ -1,0 +1,19 @@
+# AGENTS.md (mlit-mcp-helper)
+
+## 基本ルール
+- `main` への直接 push はせず、PR を作り CI（`.github/workflows/ci.yml`）が通ってから取り込む
+- 秘密情報（API キー・トークン・`.env`）、ローカルの絶対パス、個人名・個人メールアドレスをコミットしない
+- 1MB を超える生成データや生データはコミットしない。辞書を作り直す場合は `raw/`（Git 管理外）を使う
+- ライセンスや出典を確認していないデータを追加しない。データを追加・更新したら `NOTICE` と README の出典を更新する
+- 一部非商用レイヤーの除外（`src/proxy/commercial.ts`）は、公式の[コンテンツの出典](https://www.reinfolib.mlit.go.jp/help/contents/)と一致させる
+
+## 確認コマンド
+```bash
+npm ci
+npm run typecheck
+npm test
+npm run build
+```
+
+## リリース
+`package.json` の version と `CHANGELOG.md` を更新して main に取り込み、`v<version>` タグを push すると `release.yml` が npm に公開する（Trusted Publishing）。

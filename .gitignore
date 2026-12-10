@@ -1,0 +1,8 @@
+node_modules/
+dist/
+raw/
+.env*
+!.env.example
+.dev.vars*
+.cache/
+*.log

@@ -1,0 +1,23 @@
+mlit-mcp-helper
+Copyright (c) 2026 soratochi
+The source code is licensed under the MIT License (see LICENSE).
+
+------------------------------------------------------------------------
+data/municipalities.min.json
+------------------------------------------------------------------------
+出典：「国土数値情報（行政区域データ）」（国土交通省）
+      https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html
+上記データ（2026年（令和8年）1月1日時点）をもとに soratochi が加工・作成。
+加工内容：都道府県・市区町村・政令市の区ごとに、名称・全国地方公共団体コード・
+代表点（区域内の1点）・範囲（BBox）を抽出し、座標を丸めたもの。境界の形状は含みません。
+このファイルは国土交通省が作成したものではありません。
+
+ライセンス：Creative Commons Attribution 4.0 International (CC BY 4.0)
+      https://creativecommons.org/licenses/by/4.0/
+原典表示：「数値地図（国土基本情報）」の行政区画データから整備
+      （測量法に基づく国土地理院長承認（複製）R 7JHf 351）
+
+Source: "National Land Numerical Information (Administrative Zones, N03)",
+Ministry of Land, Infrastructure, Transport and Tourism (MLIT), Japan.
+Processed by soratochi (names, codes, representative points and bounding
+boxes only). Licensed under CC BY 4.0.

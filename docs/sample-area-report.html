@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>街のワンショット診断＆比較レポート</title>
+<style>
+.viz-root{color-scheme:light;--surface-1:#ffffff;--surface-2:#f6f6f4;--text-primary:#191919;--text-secondary:#666666;--grid:#e4e4e4;--warn:#b45309;--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;--series-6:#008a17;--series-7:#6a4ce2;--series-8:#ec4647;}
+@media (prefers-color-scheme:dark){.viz-root{color-scheme:dark;--surface-1:#191919;--surface-2:#222222;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#333333;--warn:#f59e0b;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;--series-5:#e24d8b;--series-6:#0aac23;--series-7:#9887ef;--series-8:#eb6263;}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;}
+.viz-root{background:var(--surface-2);color:var(--text-primary);min-height:100vh;padding:32px 20px;line-height:1.6}
+main{max-width:1080px;margin:0 auto}
+h1{font-size:1.6rem;margin:0 0 4px}
+h2{font-size:1.1rem;margin:0 0 4px}
+.meta,.muted{color:var(--text-secondary);font-size:.85rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px;margin:20px 0}
+.card{background:var(--surface-1);border-radius:12px;padding:18px 20px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.card p.note{margin:0 0 10px}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-size:12px;fill:var(--text-primary)}
+svg .axis,svg .muted{fill:var(--text-secondary);font-size:11px}
+svg .value{font-variant-numeric:tabular-nums}
+svg .grid{stroke:var(--grid);stroke-width:1}
+svg .ref{stroke:var(--text-secondary);stroke-width:1;stroke-dasharray:3 3}
+svg .bar{fill:var(--series-1)}
+svg .line{fill:none;stroke-width:2}
+svg .dot{stroke:var(--surface-1);stroke-width:2}
+svg .hit{cursor:default}
+svg .hit:hover .bar{opacity:.85}
+.line.s1{stroke:var(--series-1)}.dot.s1{fill:var(--series-1)}.sw.s1{background:var(--series-1)}.line.s2{stroke:var(--series-2)}.dot.s2{fill:var(--series-2)}.sw.s2{background:var(--series-2)}.line.s3{stroke:var(--series-3)}.dot.s3{fill:var(--series-3)}.sw.s3{background:var(--series-3)}.line.s4{stroke:var(--series-4)}.dot.s4{fill:var(--series-4)}.sw.s4{background:var(--series-4)}.line.s5{stroke:var(--series-5)}.dot.s5{fill:var(--series-5)}.sw.s5{background:var(--series-5)}.line.s6{stroke:var(--series-6)}.dot.s6{fill:var(--series-6)}.sw.s6{background:var(--series-6)}.line.s7{stroke:var(--series-7)}.dot.s7{fill:var(--series-7)}.sw.s7{background:var(--series-7)}.line.s8{stroke:var(--series-8)}.dot.s8{fill:var(--series-8)}.sw.s8{background:var(--series-8)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;margin-bottom:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+thead th{font-size:.8rem;color:var(--text-secondary);font-weight:600}
+td.num{font-variant-numeric:tabular-nums}
+.flag{color:var(--warn)}
+a{color:var(--series-1)}
+.scroll{overflow-x:auto}
+#tip{position:fixed;pointer-events:none;background:var(--text-primary);color:var(--surface-1);padding:6px 10px;border-radius:6px;font-size:.8rem;max-width:320px;opacity:0;transition:opacity .1s}
+footer{margin-top:24px}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<main>
+<h1>街のワンショット診断＆比較レポート</h1>
+<div class="meta">生成: 2026-12-09T01:58:45.899Z ／ 国土交通省 不動産情報ライブラリ API 3, 5, 11, 13, 15, 25, 26, 29 ／ 検索半径 425m（地価・駅・医療・土砂は代表点からの半径、ほかは代表点を含む区域）</div>
+
+<div class="grid2">
+  <section class="card">
+    <h2>最高地価（地価公示・地価調査）</h2>
+    <p class="note muted">半径 425m 内の最高価格地点（円/m²）</p>
+    <svg viewBox="0 0 444 154" role="img" width="444" height="154"><line class="grid" x1="130" x2="130" y1="4" y2="138"/><text class="axis" x="130" y="152" text-anchor="middle">0</text><line class="grid" x1="255" x2="255" y1="4" y2="138"/><text class="axis" x="255" y="152" text-anchor="middle">250万</text><line class="grid" x1="380" x2="380" y1="4" y2="138"/><text class="axis" x="380" y="152" text-anchor="middle">500万</text><text class="label" x="122" y="21" text-anchor="end">東京都北区</text><g class="hit" data-tip="東京都北区: 1,360,000(円/㎡)（前年比 12.4% / 商業地 / 東京都北区東十条三丁目９番３４）"><rect x="130" y="2" width="314" height="30" fill="transparent"/><path class="bar" d="M130,8h64a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-64z"/></g><text class="value" x="204" y="21">136万</text><text class="label" x="122" y="53" text-anchor="end">神奈川県横浜市西区</text><g class="hit" data-tip="神奈川県横浜市西区: 690,000(円/㎡)（前年比 15.0% / 商業地 / 神奈川県横浜市西区戸部町７丁目２４１番２外）"><rect x="130" y="34" width="314" height="30" fill="transparent"/><path class="bar" d="M130,40h30.5a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-30.5z"/></g><text class="value" x="170.5" y="53">69万</text><text class="label" x="122" y="85" text-anchor="end">愛知県春日井市</text><text class="muted" x="134" y="85">データなし</text><text class="label" x="122" y="117" text-anchor="end">王子駅</text><g class="hit" data-tip="王子駅: 3,630,000(円/㎡)（前年比 17.5% / 商業地 / 東京都北区王子一丁目１０番８）"><rect x="130" y="98" width="314" height="30" fill="transparent"/><path class="bar" d="M130,104h177.5a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-177.5z"/></g><text class="value" x="317.5" y="117">363万</text></svg>
+  </section>
+  <section class="card">
+    <h2>最寄りの主要駅 乗降客数</h2>
+    <p class="note muted">半径 425m 内で最も多い駅（人/日）</p>
+    <svg viewBox="0 0 444 154" role="img" width="444" height="154"><line class="grid" x1="130" x2="130" y1="4" y2="138"/><text class="axis" x="130" y="152" text-anchor="middle">0</text><line class="grid" x1="255" x2="255" y1="4" y2="138"/><text class="axis" x="255" y="152" text-anchor="middle">10万</text><line class="grid" x1="380" x2="380" y1="4" y2="138"/><text class="axis" x="380" y="152" text-anchor="middle">20万</text><text class="label" x="122" y="21" text-anchor="end">東京都北区</text><g class="hit" data-tip="東十条（東日本旅客鉄道・東北線）: 45,690人/日"><rect x="130" y="2" width="314" height="30" fill="transparent"/><path class="bar" d="M130,8h53.1125a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-53.1125z"/></g><text class="value" x="193.1125" y="21">4.6万</text><text class="label" x="122" y="53" text-anchor="end">神奈川県横浜市西区</text><g class="hit" data-tip="戸部（京浜急行電鉄・本線）: 16,413人/日"><rect x="130" y="34" width="314" height="30" fill="transparent"/><path class="bar" d="M130,40h16.51625a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-16.51625z"/></g><text class="value" x="156.51625" y="53">1.6万</text><text class="label" x="122" y="85" text-anchor="end">愛知県春日井市</text><text class="muted" x="134" y="85">425m 内に駅なし</text><text class="label" x="122" y="117" text-anchor="end">王子駅</text><g class="hit" data-tip="王子（東日本旅客鉄道・東北線）: 117,716人/日"><rect x="130" y="98" width="314" height="30" fill="transparent"/><path class="bar" d="M130,104h143.145a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-143.145z"/></g><text class="value" x="283.145" y="117">12万</text></svg>
+  </section>
+</div>
+
+<section class="card">
+  <h2>将来推計人口（250m メッシュ、2020年 = 100）</h2>
+  <p class="note muted">代表点を含む 250m メッシュの推計。実人数はホバーで確認できます。</p>
+  <div class="legend"><span><i class="sw s1"></i>東京都北区</span><span><i class="sw s2"></i>神奈川県横浜市西区</span><span><i class="sw s3"></i>愛知県春日井市</span><span><i class="sw s4"></i>王子駅</span></div>
+  <svg viewBox="0 0 774 260" role="img" width="774" height="260"><line class="grid" x1="44" x2="604" y1="232" y2="232"/><text class="axis" x="38" y="236" text-anchor="end">30</text><line class="grid" x1="44" x2="604" y1="177" y2="177"/><text class="axis" x="38" y="181" text-anchor="end">50</text><line class="grid" x1="44" x2="604" y1="122" y2="122"/><text class="axis" x="38" y="126" text-anchor="end">70</text><line class="grid" x1="44" x2="604" y1="67" y2="67"/><text class="axis" x="38" y="71" text-anchor="end">90</text><line class="grid" x1="44" x2="604" y1="12" y2="12"/><text class="axis" x="38" y="16" text-anchor="end">110</text><text class="axis" x="44" y="252" text-anchor="middle">2020</text><text class="axis" x="156" y="252" text-anchor="middle">2030</text><text class="axis" x="380" y="252" text-anchor="middle">2050</text><text class="axis" x="604" y="252" text-anchor="middle">2070</text><path class="line s1" d="M44,39.5L156,36.76531315305357L380,51.23275954294087L604,75.50905598885834"/><g class="hit" data-tip="東京都北区 2020年: 1,560人（2020年=100で 100.0）"><circle cx="44" cy="39.5" r="12" fill="transparent"/><circle class="dot s1" cx="44" cy="39.5" r="4"/></g><g class="hit" data-tip="東京都北区 2030年: 1,575人（2020年=100で 101.0）"><circle cx="156" cy="36.76531315305357" r="12" fill="transparent"/><circle class="dot s1" cx="156" cy="36.76531315305357" r="4"/></g><g class="hit" data-tip="東京都北区 2050年: 1,493人（2020年=100で 95.7）"><circle cx="380" cy="51.23275954294087" r="12" fill="transparent"/><circle class="dot s1" cx="380" cy="51.23275954294087" r="4"/></g><g class="hit" data-tip="東京都北区 2070年: 1,356人（2020年=100で 86.9）"><circle cx="604" cy="75.50905598885834" r="12" fill="transparent"/><circle class="dot s1" cx="604" cy="75.50905598885834" r="4"/></g><path class="line s2" d="M44,39.5L156,26.54586937993338L380,30.183618288436776L604,64.27033862946195"/><g class="hit" data-tip="神奈川県横浜市西区 2020年: 2,094人（2020年=100で 100.0）"><circle cx="44" cy="39.5" r="12" fill="transparent"/><circle class="dot s2" cx="44" cy="39.5" r="4"/></g><g class="hit" data-tip="神奈川県横浜市西区 2030年: 2,193人（2020年=100で 104.7）"><circle cx="156" cy="26.54586937993338" r="12" fill="transparent"/><circle class="dot s2" cx="156" cy="26.54586937993338" r="4"/></g><g class="hit" data-tip="神奈川県横浜市西区 2050年: 2,165人（2020年=100で 103.4）"><circle cx="380" cy="30.183618288436776" r="12" fill="transparent"/><circle class="dot s2" cx="380" cy="30.183618288436776" r="4"/></g><g class="hit" data-tip="神奈川県横浜市西区 2070年: 1,906人（2020年=100で 91.0）"><circle cx="604" cy="64.27033862946195" r="12" fill="transparent"/><circle class="dot s2" cx="604" cy="64.27033862946195" r="4"/></g><path class="line s3" d="M44,39.5L156,90.31614599264503L380,187.92117567053936L604,222.2678902997265"/><g class="hit" data-tip="愛知県春日井市 2020年: 37人（2020年=100で 100.0）"><circle cx="44" cy="39.5" r="12" fill="transparent"/><circle class="dot s3" cx="44" cy="39.5" r="4"/></g><g class="hit" data-tip="愛知県春日井市 2030年: 30人（2020年=100で 81.5）"><circle cx="156" cy="90.31614599264503" r="12" fill="transparent"/><circle class="dot s3" cx="156" cy="90.31614599264503" r="4"/></g><g class="hit" data-tip="愛知県春日井市 2050年: 17人（2020年=100で 46.0）"><circle cx="380" cy="187.92117567053936" r="12" fill="transparent"/><circle class="dot s3" cx="380" cy="187.92117567053936" r="4"/></g><g class="hit" data-tip="愛知県春日井市 2070年: 12人（2020年=100で 33.5）"><circle cx="604" cy="222.2678902997265" r="12" fill="transparent"/><circle class="dot s3" cx="604" cy="222.2678902997265" r="4"/></g><path class="line s4" d="M44,39.5L156,55.735469883301135L380,92.20762943188441L604,132.843362643584"/><g class="hit" data-tip="王子駅 2020年: 103人（2020年=100で 100.0）"><circle cx="44" cy="39.5" r="12" fill="transparent"/><circle class="dot s4" cx="44" cy="39.5" r="4"/></g><g class="hit" data-tip="王子駅 2030年: 97人（2020年=100で 94.1）"><circle cx="156" cy="55.735469883301135" r="12" fill="transparent"/><circle class="dot s4" cx="156" cy="55.735469883301135" r="4"/></g><g class="hit" data-tip="王子駅 2050年: 83人（2020年=100で 80.8）"><circle cx="380" cy="92.20762943188441" r="12" fill="transparent"/><circle class="dot s4" cx="380" cy="92.20762943188441" r="4"/></g><g class="hit" data-tip="王子駅 2070年: 68人（2020年=100で 66.1）"><circle cx="604" cy="132.843362643584" r="12" fill="transparent"/><circle class="dot s4" cx="604" cy="132.843362643584" r="4"/></g><text class="label" x="614" y="68.27033862946195">神奈川県横浜市西区 91</text><text class="label" x="614" y="82.27033862946195">東京都北区 87</text><text class="label" x="614" y="136.843362643584">王子駅 66</text><text class="label" x="614" y="226.2678902997265">愛知県春日井市 34</text></svg>
+</section>
+
+<section class="card" style="margin-top:16px">
+  <h2>横並び比較</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>エリア</th><th>最高地価</th><th>最多乗降駅</th><th>用途地域（建ぺい率/容積率）</th><th>250m人口 2020→2050</th><th>医療機関</th><th>ハザード</th></tr></thead>
+    <tbody><tr>
+      <th scope="row"><a href="https://www.reinfolib.mlit.go.jp/map?surveyYear=2025&amp;layers=publicNotices&amp;publicNotices=00&amp;publicNotices=03&amp;publicNotices=05&amp;publicNotices=07&amp;publicNotices=09&amp;publicNotices=10&amp;publicNotices=13&amp;publicNotices=20&amp;layers=surveys&amp;publicNotices=00&amp;publicNotices=03&amp;publicNotices=05&amp;publicNotices=07&amp;publicNotices=09&amp;publicNotices=10&amp;publicNotices=13&amp;publicNotices=20&amp;layers=useAreaLayer&amp;layers=medicalInstitution&amp;layers=hospitalLayer&amp;layers=clinicLayer&amp;layers=dentalClinicLayer&amp;layers=passengersByStationLayer&amp;layers=liqueFactionLayer&amp;layers=shinsuishin-layer&amp;layers=sedimentDisasterArea&amp;layers=dosekiryukeikaikuikiLayer&amp;layers=kyukeishakeikaikuikiLayer&amp;layers=jisuberikeikaikuikiLayer&amp;x=35.7659&amp;y=139.72892&amp;zoom=16" target="_blank" rel="noopener noreferrer">東京都北区</a><div class="muted">13117</div></th>
+      <td class="num">1,360,000(円/㎡)<div class="muted">前年比 12.4%</div></td>
+      <td>東十条<div class="muted">45,690人/日</div></td>
+      <td>近隣商業地域<div class="muted">80.0% / 300.0%</div></td>
+      <td class="num">1,560 → 1,493（-4.3%）</td>
+      <td class="num">41件</td>
+      <td><span class="flag">⚠ 液状化: やや液状化しやすい</span><br><span class="flag">⚠ 洪水: 荒川 0.5〜3.0m</span></td>
+    </tr><tr>
+      <th scope="row"><a href="https://www.reinfolib.mlit.go.jp/map?surveyYear=2025&amp;layers=publicNotices&amp;publicNotices=00&amp;publicNotices=03&amp;publicNotices=05&amp;publicNotices=07&amp;publicNotices=09&amp;publicNotices=10&amp;publicNotices=13&amp;publicNotices=20&amp;layers=surveys&amp;publicNotices=00&amp;publicNotices=03&amp;publicNotices=05&amp;publicNotices=07&amp;publicNotices=09&amp;publicNotices=10&amp;publicNotices=13&amp;publicNotices=20&amp;layers=useAreaLayer&amp;layers=medicalInstitution&amp;layers=hospitalLayer&amp;layers=clinicLayer&amp;layers=dentalClinicLayer&amp;layers=passengersByStationLayer&amp;layers=liqueFactionLayer&amp;layers=shinsuishin-layer&amp;layers=sedimentDisasterArea&amp;layers=dosekiryukeikaikuikiLayer&amp;layers=kyukeishakeikaikuikiLayer&amp;layers=jisuberikeikaikuikiLayer&amp;x=35.4568&amp;y=139.61859&amp;zoom=16" target="_blank" rel="noopener noreferrer">神奈川県横浜市西区</a><div class="muted">14103</div></th>
+      <td class="num">690,000(円/㎡)<div class="muted">前年比 15.0%</div></td>
+      <td>戸部<div class="muted">16,413人/日</div></td>
+      <td>商業地域<div class="muted">80% / 500%</div></td>
+      <td class="num">2,094 → 2,165（3.4%）</td>
+      <td class="num">23件</td>
+      <td><span class="flag">⚠ 液状化: 液状化しやすい</span><br><span class="flag">⚠ 洪水: 帷子川 0.5m未満</span></td>
+    </tr><tr>
+      <th scope="row"><a href="https://www.reinfolib.mlit.go.jp/map?surveyYear=2025&amp;layers=publicNotices&amp;publicNotices=00&amp;publicNotices=03&amp;publicNotices=05&amp;publicNotices=07&amp;publicNotices=09&amp;publicNotices=10&amp;publicNotices=13&amp;publicNotices=20&amp;layers=surveys&amp;publicNotices=00&amp;publicNotices=03&amp;publicNotices=05&amp;publicNotices=07&amp;publicNotices=09&amp;publicNotices=10&amp;publicNotices=13&amp;publicNotices=20&amp;layers=useAreaLayer&amp;layers=medicalInstitution&amp;layers=hospitalLayer&amp;layers=clinicLayer&amp;layers=dentalClinicLayer&amp;layers=passengersByStationLayer&amp;layers=liqueFactionLayer&amp;layers=shinsuishin-layer&amp;layers=sedimentDisasterArea&amp;layers=dosekiryukeikaikuikiLayer&amp;layers=kyukeishakeikaikuikiLayer&amp;layers=jisuberikeikaikuikiLayer&amp;x=35.27303&amp;y=137.0067&amp;zoom=16" target="_blank" rel="noopener noreferrer">愛知県春日井市</a><div class="muted">23206</div></th>
+      <td class="num">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td class="num">37 → 17（-54.0%）</td>
+      <td class="num">0件</td>
+      <td><span class="muted">✓ 該当なし</span><div class="muted">液状化: 液状化しにくい</div></td>
+    </tr><tr>
+      <th scope="row"><a href="https://www.reinfolib.mlit.go.jp/map?surveyYear=2025&amp;layers=publicNotices&amp;publicNotices=00&amp;publicNotices=03&amp;publicNotices=05&amp;publicNotices=07&amp;publicNotices=09&amp;publicNotices=10&amp;publicNotices=13&amp;publicNotices=20&amp;layers=surveys&amp;publicNotices=00&amp;publicNotices=03&amp;publicNotices=05&amp;publicNotices=07&amp;publicNotices=09&amp;publicNotices=10&amp;publicNotices=13&amp;publicNotices=20&amp;layers=useAreaLayer&amp;layers=medicalInstitution&amp;layers=hospitalLayer&amp;layers=clinicLayer&amp;layers=dentalClinicLayer&amp;layers=passengersByStationLayer&amp;layers=liqueFactionLayer&amp;layers=shinsuishin-layer&amp;layers=sedimentDisasterArea&amp;layers=dosekiryukeikaikuikiLayer&amp;layers=kyukeishakeikaikuikiLayer&amp;layers=jisuberikeikaikuikiLayer&amp;x=35.7528&amp;y=139.7381&amp;zoom=16" target="_blank" rel="noopener noreferrer">王子駅</a><div class="muted">35.7528, 139.7381</div></th>
+      <td class="num">3,630,000(円/㎡)<div class="muted">前年比 17.5%</div></td>
+      <td>王子<div class="muted">117,716人/日</div></td>
+      <td>商業地域<div class="muted">80.0% / 500.0%</div></td>
+      <td class="num">103 → 83（-19.2%）</td>
+      <td class="num">39件</td>
+      <td><span class="flag">⚠ 液状化: やや液状化しやすい</span></td>
+    </tr></tbody>
+  </table></div>
+</section>
+
+<footer class="muted"><p>このサービスは、国土交通省の不動産情報ライブラリのAPI機能を使用していますが、提供情報の最新性、正確性、完全性等が保証されたものではありません</p><p>出典：国土交通省 不動産情報ライブラリ（https://www.reinfolib.mlit.go.jp/）。本レポートは API の提供情報を取得・加工・集計して作成したもので、国土交通省が作成したものではありません。</p><p>代表点 1 地点の周辺データであり、自治体全域の統計ではありません。重要事項説明等には使えない参考情報です。</p></footer>
+</main>
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+const tip=document.getElementById("tip");
+document.querySelectorAll(".hit").forEach(el=>{
+  el.addEventListener("mousemove",e=>{tip.textContent=el.dataset.tip;tip.style.opacity=1;
+    tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=(e.clientY+14)+"px";});
+  el.addEventListener("mouseleave",()=>{tip.style.opacity=0;});
+});
+</script>
+</body>
+</html>
