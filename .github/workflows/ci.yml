@@ -20,6 +20,56 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify commit author and committer identities
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -f  # do not glob-expand the allowlist (it contains "[bot]")
+          # Allowed identities. To allow another identity, add its email to the lists below.
+          ALLOWED_AUTHORS="367395496+soratochi-bot@users.noreply.github.com noreply@soratochi.com 49699333+dependabot[bot]@users.noreply.github.com"
+          ALLOWED_COMMITTERS="$ALLOWED_AUTHORS noreply@github.com"
+
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            RANGE="$PR_BASE_SHA..$PR_HEAD_SHA"
+          elif [ "$EVENT_NAME" = "push" ] && [ -n "$PUSH_BEFORE" ] \
+            && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ] \
+            && git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null; then
+            RANGE="$PUSH_BEFORE..$HEAD_SHA"
+          elif git rev-parse --verify -q "$HEAD_SHA^" >/dev/null; then
+            RANGE="$HEAD_SHA^..$HEAD_SHA"
+          else
+            RANGE="$HEAD_SHA"
+          fi
+          echo "Checking commits in $RANGE"
+
+          is_allowed() {
+            for allowed in $2; do
+              [ "$1" = "$allowed" ] && return 0
+            done
+            return 1
+          }
+
+          status=0
+          for sha in $(git rev-list "$RANGE"); do
+            ae="$(git show -s --format='%ae' "$sha")"
+            ce="$(git show -s --format='%ce' "$sha")"
+            if ! is_allowed "$ae" "$ALLOWED_AUTHORS"; then
+              echo "::error::Unauthorized author email in $sha: $ae"
+              status=1
+            fi
+            if ! is_allowed "$ce" "$ALLOWED_COMMITTERS"; then
+              echo "::error::Unauthorized committer email in $sha: $ce"
+              status=1
+            fi
+          done
+          exit $status
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
