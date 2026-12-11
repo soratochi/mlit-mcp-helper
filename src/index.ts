@@ -25,6 +25,7 @@ import {
   MlitUpstreamClient,
   type UpstreamToolDefinition,
 } from "./proxy/upstream.js";
+import { PACKAGE_VERSION } from "./version.js";
 
 const MAX_RESULT_BYTES = 64_000;
 const MAX_RESULT_ITEMS = 200;
@@ -138,7 +139,7 @@ export function createMlitHelperServer(upstreamClient?: MlitUpstreamClient): {
   const upstream = upstreamClient ?? new MlitUpstreamClient();
   const server = new McpServer({
     name: "mlit-mcp-helper",
-    version: "0.1.0",
+    version: PACKAGE_VERSION,
   });
 
   // 1. resolve_area
