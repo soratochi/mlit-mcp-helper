@@ -1,3 +1,4 @@
+import { PACKAGE_VERSION } from "../version.js";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -283,7 +284,7 @@ export class MlitUpstreamClient {
     this.now = options.now ?? (() => Date.now());
     this.clientInfo = options.clientInfo ?? {
       name: "mlit-mcp-helper",
-      version: "0.1.0",
+      version: PACKAGE_VERSION,
     };
   }
 
