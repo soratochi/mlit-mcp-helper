@@ -7,9 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-12
+
 ### Fixed
 
 - The server now reports its version (`serverInfo` and upstream `clientInfo`) from `package.json` instead of a hard-coded `0.1.0`.
+
+## [0.1.1] - 2026-12-12
+
+### Changed
+
+- Updated dependencies: zod 4, vitest 5.
+- Publishing to npm now runs from GitHub Actions with Trusted Publishing (provenance attached).
 
 ## [0.1.0] - 2026-12-10
 
