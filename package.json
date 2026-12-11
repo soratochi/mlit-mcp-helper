@@ -1,6 +1,6 @@
 {
   "name": "mlit-mcp-helper",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Unofficial helper MCP server for the MLIT Geospatial MCP Server: GeoJSON compaction, caching, spill-to-disk, municipality/mesh resolution for Japan.",
   "author": "soratochi",
   "license": "MIT",
