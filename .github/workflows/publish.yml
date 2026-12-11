@@ -1,0 +1,36 @@
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  id-token: write # npm の Trusted Publishing（OIDC）に必要
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # Trusted Publishing には npm 11.5.1 以上が必要
+      - run: npm install -g npm@latest
+
+      - name: タグと package.json のバージョンが一致するか確認
+        run: |
+          PKG="v$(node -p "require('./package.json').version")"
+          if [ "$PKG" != "$GITHUB_REF_NAME" ]; then
+            echo "タグ $GITHUB_REF_NAME と package.json の $PKG が一致しません"
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: npm test
+      - run: npm publish # build は prepack で自動実行。provenance も自動で付く
