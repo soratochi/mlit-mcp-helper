@@ -16,4 +16,4 @@ npm run build
 ```
 
 ## リリース
-`package.json` の version と `CHANGELOG.md` を更新して main に取り込み、`v<version>` タグを push すると `release.yml` が npm に公開する（Trusted Publishing）。
+`package.json` の version と `CHANGELOG.md` を更新して main に取り込み、`v<version>` タグを push すると `publish.yml` が npm に公開する（Trusted Publishing）。
