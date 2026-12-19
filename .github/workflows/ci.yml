@@ -61,11 +61,11 @@ jobs:
             ae="$(git show -s --format='%ae' "$sha")"
             ce="$(git show -s --format='%ce' "$sha")"
             if ! is_allowed "$ae" "$ALLOWED_AUTHORS"; then
-              echo "::error::Unauthorized author email in $sha: $ae"
+              echo "::error::Unauthorized author email in $sha"
               status=1
             fi
             if ! is_allowed "$ce" "$ALLOWED_COMMITTERS"; then
-              echo "::error::Unauthorized committer email in $sha: $ce"
+              echo "::error::Unauthorized committer email in $sha"
               status=1
             fi
           done
