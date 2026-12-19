@@ -17,3 +17,7 @@ npm run build
 
 ## リリース
 `package.json` の version と `CHANGELOG.md` を更新して main に取り込み、`v<version>` タグを push すると `publish.yml` が npm に公開する（Trusted Publishing）。
+
+## Public repository privacy
+
+Follow [.github/privacy/README.md](/.github/privacy/README.md). Use soratochi-bot for both Git identities. Never bypass checks or expose personal names, private addresses, local paths or secrets in code, logs, discussions or releases. Use relative paths and the trusted workflow for npm publication.

@@ -40,9 +40,12 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "start": "node dist/index.js",
-    "prepack": "npm run build",
+    "prepack": "npm run build && npm run privacy:pack",
     "smoke:live": "node scripts/live-smoke.mjs",
-    "area:report": "node scripts/area-report.mjs"
+    "area:report": "node scripts/area-report.mjs",
+    "privacy:pack": "node .github/privacy/guard.mjs pack",
+    "prepublishOnly": "node .github/privacy/guard.mjs publish && npm run build && npm run privacy:pack",
+    "postpublish": "node .github/privacy/guard.mjs public"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
