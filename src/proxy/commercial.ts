@@ -200,6 +200,13 @@ export function restrictedApiForFileName(fileName: unknown): number | undefined 
   return undefined;
 }
 
+/** True when unparseable text references a restricted layer's `.geojson` filename. */
+export function containsRestrictedLayerText(text: string): boolean {
+  return [...text.matchAll(/([^"\s]+)\.geojson/gi)].some(
+    (m) => restrictedApiForFileName(m[1]) !== undefined
+  );
+}
+
 export interface UsageRestrictions {
   note: string;
   layers: Array<{ apiId: number; dataset: string; withheld: number }>;

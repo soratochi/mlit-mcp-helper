@@ -23,6 +23,7 @@ import {
   latestPassengerCount,
   REINFOLIB_CREDIT,
   REPORT_ATTRIBUTION,
+  safeHttpUrl,
 } from "./area-report-lib.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -303,7 +304,7 @@ function extractAreaMetrics(target, upstreamRes, compacted) {
     target,
     warnings: sparseCenter ? ["SPARSE_MUNICIPALITY_CENTER"] : [],
     fromCache: upstreamRes.fromCache,
-    mapUrl: typeof data.map_url === "string" ? data.map_url : null,
+    mapUrl: safeHttpUrl(data.map_url),
     rawBytes,
     outBytes,
     spilled: compacted.spilled,
@@ -447,8 +448,10 @@ function renderMarkdown(metricsList, distance, year) {
         m.spilled ? "Spill-to-Disk" : `${fmtBytes(m.outBytes)}（**${m.reduction} 削減**）`
       } / キャッシュ: \`${m.fromCache}\``
     );
-    if (m.mapUrl) {
-      lines.push(`- **不動産情報ライブラリ地図**: [公式マップで開く](${m.mapUrl})`);
+    const safeMapUrl = safeHttpUrl(m.mapUrl);
+    if (safeMapUrl) {
+      const mdUrl = safeMapUrl.replace(/[()]/g, (c) => (c === "(" ? "%28" : "%29"));
+      lines.push(`- **不動産情報ライブラリ地図**: [公式マップで開く](${mdUrl})`);
     }
     lines.push("");
   }
