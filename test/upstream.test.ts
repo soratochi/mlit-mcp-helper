@@ -282,4 +282,130 @@ describe("proxy/upstream", () => {
 
     await client.close();
   });
+
+  it("withholds restricted features before writing to disk cache and drops rawText", async () => {
+    const rawPayload = {
+      status: "success",
+      data: {
+        api_results: [
+          {
+            file_name: "国土数値情報（土砂災害警戒区域）.geojson",
+            data: {
+              type: "FeatureCollection",
+              features: [
+                {
+                  type: "Feature",
+                  geometry: { type: "Point", coordinates: [135.79, 35.01] },
+                  properties: { A33_003: "26", A33_005: "南禅寺山町1" },
+                },
+                {
+                  type: "Feature",
+                  geometry: { type: "Point", coordinates: [139.76, 35.68] },
+                  properties: { A33_003: "13", A33_005: "丸の内" },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    };
+    sdkMocks.callTool.mockResolvedValue({
+      content: [{ type: "text", text: JSON.stringify(rawPayload) }],
+    });
+
+    const client = new MlitUpstreamClient({
+      config: { type: "http", url: "https://example.mlit.go.jp/mcp" },
+      cacheDir: tmpDir,
+    });
+
+    const res = await client.callTool("get_multi_api", { lat: 35, lon: 135 });
+    expect(res.fromCache).toBe(false);
+    expect(res.rawText).toBeUndefined();
+    expect(JSON.stringify(res.payload)).not.toContain("南禅寺山町1");
+    expect(JSON.stringify(res.payload)).toContain("丸の内");
+
+    const files = fs.readdirSync(tmpDir);
+    expect(files).toHaveLength(1);
+    const cachedText = fs.readFileSync(path.join(tmpDir, files[0]), "utf8");
+    expect(cachedText).not.toContain("南禅寺山町1");
+    expect(cachedText).not.toContain('"rawText"');
+    expect(cachedText).toContain("丸の内");
+
+    const hit = await client.callTool("get_multi_api", { lat: 35, lon: 135 });
+    expect(hit.fromCache).toBe(true);
+    expect(JSON.stringify(hit.payload)).not.toContain("南禅寺山町1");
+
+    await client.close();
+  });
+
+  it("does not cache unparseable text that references a restricted layer", async () => {
+    sdkMocks.callTool.mockResolvedValue({
+      content: [{ type: "text", text: "国土数値情報（土砂災害警戒区域）.geojson: 南禅寺山町1" }],
+    });
+
+    const client = new MlitUpstreamClient({
+      config: { type: "http", url: "https://example.mlit.go.jp/mcp" },
+      cacheDir: tmpDir,
+    });
+
+    const res = await client.callTool("get_multi_api", { lat: 35, lon: 135 });
+    expect(res.isJson).toBe(false);
+    expect(fs.readdirSync(tmpDir)).toHaveLength(0);
+
+    await client.close();
+  });
+
+  it("sanitizes pre-existing unfiltered cache entries on read", async () => {
+    const client = new MlitUpstreamClient({
+      config: { type: "http", url: "https://example.mlit.go.jp/mcp" },
+      cacheDir: tmpDir,
+    });
+    const unfiltered = {
+      status: "success",
+      data: {
+        api_results: [
+          {
+            file_name: "国土数値情報（土砂災害警戒区域）.geojson",
+            data: {
+              type: "FeatureCollection",
+              features: [
+                {
+                  type: "Feature",
+                  geometry: { type: "Point", coordinates: [135.79, 35.01] },
+                  properties: { A33_003: "26", A33_005: "南禅寺山町1" },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    };
+    sdkMocks.callTool.mockResolvedValueOnce({
+      content: [{ type: "text", text: JSON.stringify({ ok: true }) }],
+    });
+    await client.callTool("get_multi_api", { lat: 35, lon: 135 });
+    const [cacheFile] = fs.readdirSync(tmpDir);
+    fs.writeFileSync(
+      path.join(tmpDir, cacheFile),
+      JSON.stringify({
+        cachedAt: Date.now(),
+        toolName: "get_multi_api",
+        result: {
+          isError: false,
+          isJson: true,
+          payload: unfiltered,
+          rawText: JSON.stringify(unfiltered),
+        },
+      }),
+      "utf8"
+    );
+
+    const hit = await client.callTool("get_multi_api", { lat: 35, lon: 135 });
+    expect(hit.fromCache).toBe(true);
+    expect(hit.rawText).toBeUndefined();
+    expect(JSON.stringify(hit.payload)).not.toContain("南禅寺山町1");
+    expect(JSON.stringify(hit.payload)).toContain("usage_restrictions");
+
+    await client.close();
+  });
 });

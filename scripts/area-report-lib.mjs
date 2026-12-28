@@ -35,3 +35,16 @@ export function landslideLabel(count, restricted, noneText = "なし") {
   if (restricted) return count > 0 ? `${count}件（一部は商用利用不可のため対象外）` : "対象外（商用利用不可の地域）";
   return count > 0 ? `${count}件` : noneText;
 }
+
+// Accept only absolute http(s) URLs so untrusted upstream strings cannot emit javascript:/data: links.
+export function safeHttpUrl(value) {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : null;
+  } catch {
+    return null;
+  }
+}

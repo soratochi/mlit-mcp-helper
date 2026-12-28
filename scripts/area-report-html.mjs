@@ -3,7 +3,7 @@
  * Input is the metrics list produced by extractAreaMetrics().
  */
 
-import { landslideLabel, REINFOLIB_CREDIT, REPORT_ATTRIBUTION } from "./area-report-lib.mjs";
+import { landslideLabel, REINFOLIB_CREDIT, REPORT_ATTRIBUTION, safeHttpUrl } from "./area-report-lib.mjs";
 
 const SERIES = {
   light: ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"],
@@ -154,8 +154,9 @@ export function renderHtml(metricsList, { distance, apis, generatedAt = new Date
         ? [`土砂災害警戒区域 ${landslideLabel(m.landslideCount, m.landslideRestricted)}`]
         : []),
     ];
-    const name = m.mapUrl
-      ? `<a href="${escapeHtml(m.mapUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.target.label)}</a>`
+    const safeMapUrl = safeHttpUrl(m.mapUrl);
+    const name = safeMapUrl
+      ? `<a href="${escapeHtml(safeMapUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.target.label)}</a>`
       : escapeHtml(m.target.label);
     return `<tr>
       <th scope="row">${name}<div class="muted">${escapeHtml(m.target.jis5 ?? `${m.target.center.lat}, ${m.target.center.lng}`)}</div>${(m.warnings ?? []).includes("SPARSE_MUNICIPALITY_CENTER") ? `<div class="muted">⚠ 代表点の人口が少ない（市街地を表していない可能性）</div>` : ""}</th>

@@ -45,4 +45,17 @@ describe("area report HTML", () => {
     );
     expect(html).toContain("国土交通省が作成したものではありません");
   });
+
+  it("renders links only for http/https mapUrl values", () => {
+    const html: string = renderHtml(
+      [
+        { ...metric("Safe", "-"), mapUrl: "https://www.reinfolib.mlit.go.jp/map?x=1" },
+        { ...metric("Unsafe", "-"), mapUrl: "javascript:alert(1)" },
+      ],
+      { distance: 425, apis: [3], generatedAt: new Date(0) }
+    );
+    expect(html).toContain('<a href="https://www.reinfolib.mlit.go.jp/map?x=1"');
+    expect(html).not.toContain("javascript:alert(1)");
+    expect(html).toContain('<th scope="row">Unsafe');
+  });
 });

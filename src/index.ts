@@ -20,7 +20,7 @@ import {
   type GeometryMode,
   writeSpillFile,
 } from "./proxy/compact.js";
-import { restrictedApiForFileName, restrictUpstreamPayload } from "./proxy/commercial.js";
+import { containsRestrictedLayerText, restrictUpstreamPayload } from "./proxy/commercial.js";
 import {
   MlitUpstreamClient,
   type UpstreamToolDefinition,
@@ -334,7 +334,7 @@ export function createMlitHelperServer(upstreamClient?: MlitUpstreamClient): {
         }
 
         const text = String(upstreamResult.payload ?? "");
-        if ([...text.matchAll(/([^"\s]+)\.geojson/g)].some((m) => restrictedApiForFileName(m[1]) !== undefined)) {
+        if (containsRestrictedLayerText(text)) {
           // Restricted layers can only be filtered in a JSON payload; fail closed otherwise.
           return jsonTextResult({ ...metadata, error: "RESTRICTED_DATA_NOT_PARSEABLE" }, true);
         }

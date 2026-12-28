@@ -10,6 +10,7 @@ import {
 } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
+import { containsRestrictedLayerText, restrictUpstreamPayload } from "./commercial.js";
 import { writeManagedFile } from "./storage.js";
 
 export type UpstreamTransportConfig =
@@ -366,6 +367,15 @@ export class MlitUpstreamClient {
     return path.join(this.cacheDir, "mlit-cache-" + hash + ".json");
   }
 
+  private sanitizeResult(result: DiskCacheEntry["result"]): DiskCacheEntry["result"] {
+    if (result.isError || !result.isJson) return result;
+    const { payload, restrictions } = restrictUpstreamPayload(result.payload);
+    if (!restrictions) return result;
+    // Drop rawText so withheld features are never persisted to or returned from cache.
+    const { rawText: _droppedRawText, ...rest } = result;
+    return { ...rest, payload };
+  }
+
   private readCache(filePath: string): DiskCacheEntry | null {
     try {
       const stat = fs.lstatSync(filePath, { throwIfNoEntry: false });
@@ -378,7 +388,7 @@ export class MlitUpstreamClient {
       if (this.now() - entry.cachedAt > this.cacheTtlMs) {
         return null;
       }
-      return entry;
+      return { ...entry, result: this.sanitizeResult(entry.result) };
     } catch {
       return null;
     }
@@ -418,10 +428,12 @@ export class MlitUpstreamClient {
       arguments: args,
     })) as RawMcpCallToolResponse;
 
-    const extracted = extractPayload(rawResponse);
+    const extracted = this.sanitizeResult(extractPayload(rawResponse));
 
-    // Never cache error responses
-    if (!extracted.isError) {
+    // Never cache error responses or unparseable text referencing restricted layers
+    const hasRestrictedText =
+      !extracted.isJson && containsRestrictedLayerText(String(extracted.payload ?? ""));
+    if (!extracted.isError && !hasRestrictedText) {
       this.writeCache(cacheFile, toolName, extracted);
     }
 

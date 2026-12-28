@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-28
+
+### Security
+
+- Applied commercial-use data restrictions before writing upstream responses to disk cache (and dropped raw unfiltered text), and avoided caching unparseable text referencing restricted layers. Pre-existing cached entries are also sanitized on read.
+- Restricted report `map_url` links in `scripts/area-report-html.mjs` and `scripts/area-report.mjs` to `http:` and `https:` schemes only.
+- Pinned GitHub Actions in `.github/workflows/publish.yml` to commit SHAs, disabled checkout credential persistence, and removed the floating `npm install -g npm@latest` step (relying on Node 24's bundled npm >= 11.5.1).
+
 ## [0.1.2] - 2026-12-12
 
 ### Fixed
